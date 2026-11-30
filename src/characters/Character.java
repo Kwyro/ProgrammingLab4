@@ -11,6 +11,13 @@ public abstract class Character {
     private final CharacterTraits traits;
 
     protected Character(String name, int age, boolean kind, boolean brave, boolean beautiful) {
+        if (name == null) {
+            throw new IllegalArgumentException("Имя не может быть null");
+        }
+        if (age < 0) {
+            throw new IllegalArgumentException("Возраст не может быть отрицательным");
+        }
+        
         this.name = name;
         this.age = age;
         this.traits = new CharacterTraits(kind, brave, beautiful);
