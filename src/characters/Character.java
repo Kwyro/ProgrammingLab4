@@ -1,8 +1,13 @@
 package characters;
 
+import java.util.UUID;
+
 public abstract class Character {
-    private String name;
-    private int age;
+    private final UUID id = UUID.randomUUID();
+
+    private final String name;
+    private boolean alive = true;
+    private final int age;
     private final CharacterTraits traits;
 
     protected Character(String name, int age, boolean kind, boolean brave, boolean beautiful) {
@@ -22,4 +27,30 @@ public abstract class Character {
     protected CharacterTraits getTraits() {
         return traits;
     }
+
+    public boolean isAlive() {
+        return alive;
+    }
+
+    public void die() {
+        if (!alive) {
+            throw new IllegalStateException("Персонаж уже мёртв");
+        }
+        alive = false;
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (obj instanceof Character character) {
+            return character.id.equals(id);
+        }
+        return false;
+    }
+
+    @Override
+    public int hashCode() {
+        return id.hashCode();
+    }
+
+    
 }
