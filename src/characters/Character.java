@@ -23,15 +23,15 @@ public abstract class Character {
         this.traits = new CharacterTraits(kind, brave, beautiful);
     }
 
-    protected String getName() {
+    public String getName() {
         return name;
     }
 
-    protected int getAge() {
+    public int getAge() {
         return age;
     }
 
-    protected CharacterTraits getTraits() {
+    public CharacterTraits getTraits() {
         return traits;
     }
 
