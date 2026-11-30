@@ -70,6 +70,9 @@ public class Feast {
         if (organizer == null) {
             throw new IllegalArgumentException("Организатор пира не может быть равен null");
         }
+        if (!organizer.canStartFeast()) {
+            throw new IllegalStateException("Организатор не может начать пир");
+        }
         if (feastStatus != FeastStatus.PREPARED) {
             throw new IllegalStateException("Пир не подготавливается");
         }
