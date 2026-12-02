@@ -10,6 +10,6 @@ public class BriefNarrator extends StoryNarrator {
             throw new IllegalArgumentException("Пир не может быть null");
         }
 
-        return "Пир" + statusText(feast.getFeastStatus()) + ".";
+        return "Пир " + statusText(feast.getFeastStatus()) + ".";
     }
 }
