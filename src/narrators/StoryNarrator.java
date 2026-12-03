@@ -1,46 +1,48 @@
 package narrators;
 
-import characters.Character;
-import characters.Princess;
-import events.Feast;
-import events.FeastStatus;
+import events.story.BirthEvent;
+import events.story.FeastEndedEvent;
+import events.story.FeastStartedEvent;
+import events.story.GuestAdmittedEvent;
+import events.story.PortionsServedEvent;
+import events.story.QueenDeathEvent;
+import events.story.StoryEvent;
 
 public abstract class StoryNarrator {
-    public String describeCharacter(Character character) {
-        if (character == null) {
-            throw new IllegalArgumentException("Персонаж не может быть равен null");
+    public String describeEvent(StoryEvent event) {
+        if (event instanceof GuestAdmittedEvent guest) {
+            return "К свадебным гостям присоединился " + guest.guestName() + ".";
+        }
+        if (event instanceof FeastStartedEvent start) {
+            return describeFeast(start);
+        }
+        if (event instanceof PortionsServedEvent served) {
+            return describePortions(served);
+        }
+        if (event instanceof FeastEndedEvent end) {
+            return "Пир длился " + end.days() + " дн. Когда он закончился, гости разошлись.";
+        }
+        if (event instanceof BirthEvent birth) {
+            return describeBirth(birth);
+        }
+        if (event instanceof QueenDeathEvent death) {
+            return "Королева " + death.queenName() + " умерла.";
         }
 
-        return character.getName() + 
-               ", возраст: " + character.getAge() + ", " + (character.isAlive() ? "жив(а)" : "погиб(ла)") + '.' +
-               "Черты: " + 
-               (character.getTraits().kind() ? "добрый" : "не добрый") + ", " +
-               (character.getTraits().brave() ? "смелый" : "не смелый") + ", " +
-               (character.getTraits().beautiful() ? "красивый" : "не красивый") + ".";
+        throw new IllegalArgumentException("Неизвестное событие");
     }
-    public String describeFamily(Princess princess) {
-        if (princess == null) {
-            throw new IllegalArgumentException("Принцесса не может быть равна null");
-        }
 
-        return "Принцесса " + princess.getName() + " -- дочь короля " + princess.getFather().getName() + " и королевы " + princess.getMother().getName() + ".";
-    }
-    protected String statusText(FeastStatus feastStatus) {
-        switch (feastStatus) {
-            case FeastStatus.PREPARED -> {
-                return "подготовлен";
-            }
-            case FeastStatus.GOES -> {
-                return "идёт";
-            }
-            case FeastStatus.ENDED -> {
-                return "завершён";
-            }
-            default -> {
-                throw new IllegalArgumentException("Такого статуса пира не существует");
-            }
-        }
+    public abstract String describeFeast(FeastStartedEvent event);
 
+    protected String describePortions(PortionsServedEvent event) {
+        return "Гостям подали " + event.servedPortions() + " порц. угощения.";
     }
-    public abstract String describeFeast(Feast feast);
+
+    private String describeBirth(BirthEvent event) {
+        return "Король " + event.fatherName() + " и королева " + event.motherName()
+            + " стали родителями. У них родилась маленькая дочь по имени " + event.daughterName() + ". "
+            + "Она была " + (event.traits().kind() ? "доброй" : "недоброй") + ", "
+            + (event.traits().brave() ? "смелой" : "несмелой") + " и "
+            + (event.traits().beautiful() ? "красивой" : "некрасивой") + ".";
+    }
 }
