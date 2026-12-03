@@ -30,5 +30,5 @@ bin/
 .DS_Store
 
 ### Buildes and Labs ###
-.puml
-.jar
+*.puml
+*.jar
