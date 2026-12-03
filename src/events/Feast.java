@@ -101,6 +101,18 @@ public class Feast {
         eventSink.publish(new FeastEndedEvent(days));
     }
 
+    public void reactToQueenDeath() {
+        if (feastStatus != FeastStatus.GOES) {
+            return;
+        }
+
+        for (Guest guest : guests) {
+            if (guest.isAlive()) {
+                eventSink.publish(guest.mournQueen());
+            }
+        }
+    }
+
     public void servePortions(int requested) throws NotEnoughFoodException {
         if (requested <= 0) {
             throw new IllegalArgumentException("Запрошенное количество порций должно быть положительным");

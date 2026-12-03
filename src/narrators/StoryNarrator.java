@@ -4,6 +4,7 @@ import events.story.BirthEvent;
 import events.story.FeastEndedEvent;
 import events.story.FeastStartedEvent;
 import events.story.GuestAdmittedEvent;
+import events.story.GuestMourningEvent;
 import events.story.PortionsServedEvent;
 import events.story.QueenDeathEvent;
 import events.story.StoryEvent;
@@ -27,6 +28,12 @@ public abstract class StoryNarrator {
         }
         if (event instanceof QueenDeathEvent death) {
             return "Королева " + death.queenName() + " умерла.";
+        }
+        if (event instanceof GuestMourningEvent mourning) {
+            if (mourning.offeredSupport()) {
+                return mourning.guestName() + " подошёл к королю и выразил соболезнования.";
+            }
+            return mourning.guestName() + " молча опустил голову.";
         }
 
         throw new IllegalArgumentException("Неизвестное событие");
