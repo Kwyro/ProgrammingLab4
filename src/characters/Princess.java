@@ -1,8 +1,6 @@
 package characters;
 
 public class Princess extends Character {
-    // Дочка
-
     private final King father;
     private final Queen mother;
 
@@ -26,5 +24,10 @@ public class Princess extends Character {
 
     public King getFather() {
         return father;
+    }
+
+    @Override
+    public CharacterRole getRole() {
+        return CharacterRole.PRINCESS;
     }
 }

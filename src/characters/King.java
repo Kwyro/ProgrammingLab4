@@ -9,6 +9,11 @@ public class King extends Ruler implements FeastStarter {
     }
 
     @Override
+    public CharacterRole getRole() {
+        return CharacterRole.KING;
+    }
+
+    @Override
     public void startFeast(Feast feast) {
         feast.start(this);
     }

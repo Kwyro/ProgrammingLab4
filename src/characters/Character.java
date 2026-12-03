@@ -39,6 +39,8 @@ public abstract class Character {
         return alive;
     }
 
+    public abstract CharacterRole getRole();
+
     public void die() {
         if (!alive) {
             throw new IllegalStateException("Персонаж уже мёртв");
@@ -47,17 +49,18 @@ public abstract class Character {
     }
 
     @Override
-    public boolean equals(Object obj) {
-        if (obj instanceof Character character) {
-            return character.id.equals(id);
-        }
-        return false;
+    public final boolean equals(Object obj) {
+        return obj instanceof Character character && id.equals(character.id);
     }
 
     @Override
-    public int hashCode() {
+    public final int hashCode() {
         return id.hashCode();
     }
 
-    
+    @Override
+    public String toString() {
+        return getRole().getTitle() + " [name=" + name + ", age=" + age
+            + ", alive=" + alive + ", traits=" + traits + "]";
+    }
 }
