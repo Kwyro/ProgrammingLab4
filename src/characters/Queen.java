@@ -10,15 +10,12 @@ public class Queen extends Ruler {
     public Princess giveBirth(
         String daughterName,
         King father,
-        CharacterTraits traits
+        boolean kind, boolean brave, boolean beautiful
     ) {
         if (!isAlive()) {
             throw new IllegalStateException("Королева не может родить ребёнка, потому что уже умерла");
         }
-        if (traits == null) {
-            throw new IllegalArgumentException("Черты персонада не могут быть равны null");
-        }
-
-        return new Princess(daughterName, 0, traits.kind(), traits.brave(), traits.beautiful(), father, this);
+        
+        return new Princess(daughterName, 0, kind, brave, beautiful, father, this);
     }
 }
