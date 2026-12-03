@@ -1,7 +1,6 @@
 package events.exceptions;
 
 public class NotEnoughFoodException extends Exception {
-
     private final int availablePortions;
     private final int requestedPortions;
 
@@ -12,6 +11,7 @@ public class NotEnoughFoodException extends Exception {
 
     @Override
     public String getMessage() {
-        return "Запрошенное число порций " + requestedPortions + " больше имеющегося количества " + availablePortions;
+        return "На кухне не хватило угощения. Для подачи просили " + requestedPortions
+            + " порций, а осталось только " + availablePortions + ".";
     }
 }
