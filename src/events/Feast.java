@@ -1,6 +1,7 @@
 package events;
 
 import characters.Guest;
+import events.exceptions.FeastAlreadyEndedException;
 import events.exceptions.NotEnoughFoodException;
 import events.rules.AdmissionRule;
 import events.story.FeastEndedEvent;
@@ -66,7 +67,7 @@ public class Feast {
             throw new IllegalArgumentException("Гость не может быть null");
         }
         if (feastStatus == FeastStatus.ENDED) {
-            throw new IllegalStateException("Пир уже завершён");
+            throw new FeastAlreadyEndedException();
         }
         if (guests.contains(guest) || !admissionRule.allows(guest)) {
             return false;
@@ -94,7 +95,7 @@ public class Feast {
 
     public void finish() {
         switch (feastStatus) {
-            case ENDED -> throw new IllegalStateException("Пир уже завершён");
+            case ENDED -> throw new FeastAlreadyEndedException();
             case PREPARED -> throw new IllegalStateException("Пир ещё не начался");
             case GOES -> feastStatus = FeastStatus.ENDED;
         }

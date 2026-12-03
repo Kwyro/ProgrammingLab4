@@ -4,6 +4,7 @@ import characters.Queen;
 import characters.Ruler;
 import events.Feast;
 import events.FeastStatus;
+import events.exceptions.FeastAlreadyEndedException;
 import events.exceptions.NotEnoughFoodException;
 import events.rules.AdmissionRule;
 import events.story.QueenDeathEvent;
@@ -60,7 +61,7 @@ public class Main {
             if (!feast.tryAddGuest(lateGuest)) {
                 System.out.println(lateGuest.getName() + " остался за дверью.");
             }
-        } catch (IllegalStateException e) {
+        } catch (FeastAlreadyEndedException e) {
             System.out.println(lateGuest.getName() + " пришёл слишком поздно. " + e.getMessage() + ".");
         }
     }
